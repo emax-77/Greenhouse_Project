@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Encodings.Web;
 using GreenhouseMonitorApi.Data;
 using GreenhouseMonitorApi.Models;
@@ -71,8 +72,9 @@ app.MapGet("/api/greenhouse/readings/latest", async (GreenhouseContext db, HttpC
     if (acceptHeader.Contains("text/html", StringComparison.OrdinalIgnoreCase))
     {
         var escapedDeviceId = HtmlEncoder.Default.Encode(latest.DeviceId);
-        var centralEuropeanTime = TimeZoneInfo.ConvertTimeFromUtc(latest.Timestamp, GetCentralEuropeanTimeZone());
-        var formattedTime = HtmlEncoder.Default.Encode(centralEuropeanTime.ToString("yyyy-MM-dd HH:mm:ss"));
+        var utcTimestamp = new DateTimeOffset(DateTime.SpecifyKind(latest.Timestamp, DateTimeKind.Utc));
+        var centralEuropeanTime = TimeZoneInfo.ConvertTime(utcTimestamp, GetCentralEuropeanTimeZone());
+        var formattedTime = HtmlEncoder.Default.Encode(centralEuropeanTime.ToString("dd-MM-yyyy HH:mm:ss", CultureInfo.InvariantCulture));
         var html = $@"
 <!DOCTYPE html>
 <html lang=""sk"">

@@ -42,6 +42,26 @@
     const canvas = document.getElementById('chartCanvas');
     let chart;
 
+    function formatCentralEuropeanDateTime(timestamp) {
+      const date = new Date(timestamp);
+      const dateParts = Object.fromEntries(
+        new Intl.DateTimeFormat('en-GB', {
+          timeZone: 'Europe/Bratislava',
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric'
+        }).formatToParts(date)
+          .filter(part => part.type !== 'literal')
+          .map(({ type, value }) => [type, value])
+      );
+      const time = date.toLocaleTimeString('sk-SK', {
+        timeZone: 'Europe/Bratislava',
+        hourCycle: 'h23'
+      });
+
+      return `${dateParts.day}-${dateParts.month}-${dateParts.year} ${time}`;
+    }
+
     async function loadData() {
       try {
         const response = await fetch('/api/greenhouse/readings');
@@ -57,7 +77,7 @@
         humidity.textContent = `${latest.humidity.toFixed(1)} %`;
         pressure.textContent = `${latest.pressure.toFixed(1)} hPa`;
         const centralEuropeanOptions = { timeZone: 'Europe/Bratislava' };
-        updated.textContent = new Date(latest.timestamp).toLocaleString('sk-SK', centralEuropeanOptions);
+        updated.textContent = formatCentralEuropeanDateTime(latest.timestamp);
         status.textContent = 'Posledné meranie prijaté.';
 
         const labels = readings.map(r => new Date(r.timestamp).toLocaleTimeString('sk-SK', centralEuropeanOptions)).reverse();
