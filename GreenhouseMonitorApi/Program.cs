@@ -65,12 +65,13 @@ app.MapGet("/api/greenhouse/readings/latest", async (GreenhouseContext db, HttpC
         return Results.NotFound();
     }
 
+    latest.Timestamp = DateTime.SpecifyKind(latest.Timestamp, DateTimeKind.Utc);
+
     var acceptHeader = http.Request.Headers.Accept.ToString();
     if (acceptHeader.Contains("text/html", StringComparison.OrdinalIgnoreCase))
     {
         var escapedDeviceId = HtmlEncoder.Default.Encode(latest.DeviceId);
-        var utcTimestamp = DateTime.SpecifyKind(latest.Timestamp, DateTimeKind.Utc);
-        var centralEuropeanTime = TimeZoneInfo.ConvertTimeFromUtc(utcTimestamp, GetCentralEuropeanTimeZone());
+        var centralEuropeanTime = TimeZoneInfo.ConvertTimeFromUtc(latest.Timestamp, GetCentralEuropeanTimeZone());
         var formattedTime = HtmlEncoder.Default.Encode(centralEuropeanTime.ToString("yyyy-MM-dd HH:mm:ss"));
         var html = $@"
 <!DOCTYPE html>
@@ -115,6 +116,12 @@ app.MapGet("/api/greenhouse/readings", async (GreenhouseContext db) =>
         .OrderByDescending(r => r.Timestamp)
         .Take(100)
         .ToListAsync();
+
+    foreach (var reading in list)
+    {
+        reading.Timestamp = DateTime.SpecifyKind(reading.Timestamp, DateTimeKind.Utc);
+    }
+
     return Results.Ok(list);
 });
 
