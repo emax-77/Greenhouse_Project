@@ -2,8 +2,8 @@ version: '3.9'
 services:
   greenhouse-api:
     build:
-      context: ./GreenhouseMonitorApi
-      dockerfile: Dockerfile
+      context: .
+      dockerfile: GreenhouseMonitorApi/Dockerfile
     ports:
       - '5000:5000'
     volumes:
