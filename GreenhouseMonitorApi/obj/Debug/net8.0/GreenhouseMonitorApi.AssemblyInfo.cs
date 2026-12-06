@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GreenhouseMonitorApi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1529a6b9cede0240db1cea31eb3e01b2d228d465")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9f0cfa008e375fd3e7c3c3ca787b6f4c6f5bbf9c")]
 [assembly: System.Reflection.AssemblyProductAttribute("GreenhouseMonitorApi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GreenhouseMonitorApi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

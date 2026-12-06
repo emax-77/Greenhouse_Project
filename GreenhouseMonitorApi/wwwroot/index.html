@@ -56,10 +56,11 @@
         temp.textContent = `${latest.temperature.toFixed(1)} °C`;
         humidity.textContent = `${latest.humidity.toFixed(1)} %`;
         pressure.textContent = `${latest.pressure.toFixed(1)} hPa`;
-        updated.textContent = new Date(latest.timestamp).toLocaleString();
+        const centralEuropeanOptions = { timeZone: 'Europe/Bratislava' };
+        updated.textContent = new Date(latest.timestamp).toLocaleString('sk-SK', centralEuropeanOptions);
         status.textContent = 'Posledné meranie prijaté.';
 
-        const labels = readings.map(r => new Date(r.timestamp).toLocaleTimeString()).reverse();
+        const labels = readings.map(r => new Date(r.timestamp).toLocaleTimeString('sk-SK', centralEuropeanOptions)).reverse();
         const temps = readings.map(r => r.temperature).reverse();
         const hums = readings.map(r => r.humidity).reverse();
 

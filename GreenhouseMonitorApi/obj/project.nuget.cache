@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "XjlsPQnYqc4=",
+  "dgSpecHash": "mrxLl4NsvRs=",
   "success": true,
-  "projectFilePath": "C:\\Users\\user\\source\\repos\\Greenhouse_Project\\GreenhouseMonitorApi\\GreenhouseMonitorApi.csproj",
+  "projectFilePath": "c:\\Users\\user\\source\\repos\\Greenhouse_Project\\GreenhouseMonitorApi\\GreenhouseMonitorApi.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\user\\.nuget\\packages\\microsoft.data.sqlite.core\\8.0.15\\microsoft.data.sqlite.core.8.0.15.nupkg.sha512",
     "C:\\Users\\user\\.nuget\\packages\\microsoft.entityframeworkcore\\8.0.15\\microsoft.entityframeworkcore.8.0.15.nupkg.sha512",

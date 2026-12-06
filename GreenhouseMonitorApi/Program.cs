@@ -32,6 +32,15 @@ if (app.Environment.IsDevelopment())
 
 const string apiKey = "greenhouse_local_key_2026";
 
+static TimeZoneInfo GetCentralEuropeanTimeZone()
+{
+    var timeZoneId = OperatingSystem.IsWindows()
+        ? "Central Europe Standard Time"
+        : "Europe/Bratislava";
+
+    return TimeZoneInfo.FindSystemTimeZoneById(timeZoneId);
+}
+
 app.MapPost("/api/greenhouse/readings", async (Reading reading, HttpContext http, GreenhouseContext db) =>
 {
     if (!http.Request.Headers.TryGetValue("x-api-key", out var providedKey) || providedKey != apiKey)
@@ -60,7 +69,9 @@ app.MapGet("/api/greenhouse/readings/latest", async (GreenhouseContext db, HttpC
     if (acceptHeader.Contains("text/html", StringComparison.OrdinalIgnoreCase))
     {
         var escapedDeviceId = HtmlEncoder.Default.Encode(latest.DeviceId);
-        var formattedTime = HtmlEncoder.Default.Encode(latest.Timestamp.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss"));
+        var utcTimestamp = DateTime.SpecifyKind(latest.Timestamp, DateTimeKind.Utc);
+        var centralEuropeanTime = TimeZoneInfo.ConvertTimeFromUtc(utcTimestamp, GetCentralEuropeanTimeZone());
+        var formattedTime = HtmlEncoder.Default.Encode(centralEuropeanTime.ToString("yyyy-MM-dd HH:mm:ss"));
         var html = $@"
 <!DOCTYPE html>
 <html lang=""sk"">
