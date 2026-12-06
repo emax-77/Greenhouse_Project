@@ -7,7 +7,7 @@ services:
     ports:
       - '5000:5000'
     volumes:
-      - greenhouse-data:/app/greenhouse.db
+      - greenhouse-data:/data
     environment:
       - ASPNETCORE_URLS=http://+:5000
       - ASPNETCORE_ENVIRONMENT=Production

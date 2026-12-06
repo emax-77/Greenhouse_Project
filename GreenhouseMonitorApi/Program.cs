@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<GreenhouseContext>(options =>
-    options.UseSqlite("Data Source=greenhouse.db"));
+    options.UseSqlite("Data Source=/data/greenhouse.db"));
 
 builder.Services.AddCors(options =>
 {
